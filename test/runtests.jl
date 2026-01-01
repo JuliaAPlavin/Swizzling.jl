@@ -61,6 +61,32 @@ end
     @test_throws "expects property access" (@eval @swiz v.x + 1)
 end
 
+@testitem "StructArray" begin
+    using StaticArrays
+    using StructArrays
+
+    struct MyVec{T} <: FieldVector{3, T}
+        a::T
+        c::T
+        b::T
+    end
+
+    svecs = StructArray([@SVector[1, 2, 3], @SVector[4, 5, 6], @SVector[7, 8, 9]])
+    smyvecs = StructArray([MyVec(1, 2, 3), MyVec(4, 5, 6), MyVec(7, 8, 9)])
+    
+    @test (@swiz svecs.xy) isa StructArray{SVector{2, Int}}
+    @test (@swiz svecs.xy) == [@SVector[1, 2], @SVector[4, 5], @SVector[7, 8]]
+    @test (@swiz svecs.zyx) == [@SVector[3, 2, 1], @SVector[6, 5, 4], @SVector[9, 8, 7]]
+    @test (@swiz svecs.xx) == [@SVector[1, 1], @SVector[4, 4], @SVector[7, 7]]
+    @test_throws "no field" @swiz(svecs.w)
+
+    @test (@swiz smyvecs.ac) isa StructArray{SVector{2, Int}}
+    @test (@swiz smyvecs.ac) == [@SVector[1, 2], @SVector[4, 5], @SVector[7, 8]]
+    
+    @test (@inferred swizzle(svecs, :x, :y)) isa StructArray{SVector{2, Int}}
+    @test (@inferred swizzle(smyvecs, :a, :c)) isa StructArray{SVector{2, Int}}
+end
+
 
 # @testitem "_" begin
 #     import Aqua
