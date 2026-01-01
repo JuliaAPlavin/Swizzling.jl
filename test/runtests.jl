@@ -88,10 +88,10 @@ end
 end
 
 
-# @testitem "_" begin
-#     import Aqua
-#     Aqua.test_all(Swizzling)
+@testitem "_" begin
+    import Aqua
+    Aqua.test_all(Swizzling)
 
-#     import CompatHelperLocal as CHL
-#     CHL.@check()
-# end
+    import CompatHelperLocal as CHL
+    CHL.@check()
+end
