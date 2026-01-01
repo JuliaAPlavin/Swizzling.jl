@@ -1,0 +1,6 @@
+name = "Swizzling"
+uuid = "f58959d2-e88a-4a30-bcfe-e3ba4ff245dc"
+authors = ["Alexander Plavin <alexander@plav.in>"]
+version = "0.1.0"
+
+[deps]
