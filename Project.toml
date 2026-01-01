@@ -1,7 +1,7 @@
 name = "Swizzling"
 uuid = "00000000-0000-4000-b000-202512210000"
 authors = ["Alexander Plavin <alexander@plav.in>"]
-version = "0.1.0"
+version = "0.1.1"
 
 [weakdeps]
 StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
